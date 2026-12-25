@@ -1,0 +1,119 @@
+.aboutSection {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 4rem 2rem 6rem;
+}
+
+.p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text-soft);
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.profileBox {
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.imgFrame {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface-card);
+  border: 1px solid var(--border-strong);
+  box-shadow: none;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.imgFrame:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-accent);
+}
+
+.profileImg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.downloadBtnDesktop {
+  display: block;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.downloadBtnDesktop:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  letter-spacing: -0.025em;
+  margin-bottom: 20px;
+}
+
+.downloadBtn {
+  display: none;
+}
+
+.timelineSection,
+.skillsSection {
+  max-width: 760px;
+  margin: 72px auto 0;
+}
+
+.sectionTitle {
+  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+  letter-spacing: -0.02em;
+  margin-bottom: 28px;
+}
+
+@media (max-width: 860px) {
+  .container {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .profileBox {
+    position: static;
+    max-width: 240px;
+    margin: 0 auto;
+  }
+  .downloadBtnDesktop {
+    display: none;
+  }
+  .downloadBtn {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: var(--radius-md);
+    background: var(--accent);
+    color: var(--accent-ink);
+    margin: 12px 0 8px;
+  }
+  .timelineSection,
+  .skillsSection {
+    margin-top: 48px;
+  }
+}
+
+@media (max-width:640px){.aboutSection{padding-inline:1.25rem}}

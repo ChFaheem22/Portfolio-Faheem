@@ -1,0 +1,128 @@
+export const projects = [
+  {
+    slug: 'quickserve',
+    name: 'QuickServe',
+    title: 'QuickServe',
+    tagline: 'MERN service-booking platform',
+    description:
+      'Connects customers with local service providers. Customers book and review, and providers manage bookings from their own dashboard.',
+    tools: ['MongoDB', 'Express.js', 'React.js', 'Node.js'],
+    image: '/quickserve.png',
+    grad: '#2b3dff',
+    demo: 'https://frontend-woad-beta-94.vercel.app/',
+    github: null,
+    hasCaseStudy: true,
+  },
+
+  {
+    slug: 'drivego',
+    name: 'DriveGo',
+    title: 'DriveGo',
+    tagline: 'Flutter car rental app',
+    description:
+      'Car rental app in Flutter. Shows live availability, takes a user from search to booking, and verifies identity in the app.',
+    tools: ['Flutter', 'Dart', 'Firebase Auth', 'Cloudinary'],
+    image: null,
+    grad: '#121212',
+    demo: null,
+    github: 'https://github.com/ChFaheem22/flutter.git',
+    hasCaseStudy: true,
+  },
+
+  {
+    slug: 'autosmart-ai',
+    name: 'AutoSmart AI',
+    title: 'AutoSmart AI',
+    tagline: 'AI car recommendation & pricing',
+    description:
+      'Desktop app that recommends cars and estimates their market price with a machine learning model.',
+    tools: ['Python', 'CustomTkinter', 'Machine Learning'],
+    image: null,
+    grad: '#b5502a',
+    demo: null,
+    github: null,
+    hasCaseStudy: false,
+  },
+
+  {
+    slug: 'car-rental-system',
+    name: 'Car Rental System',
+    title: 'Car Rental System',
+    tagline: 'Database-driven rental management',
+    description:
+      'Rental management for vehicles, built on MySQL and MongoDB.',
+    tools: ['MySQL', 'MongoDB'],
+    image: null,
+    grad: '#5b3a8f',
+    demo: null,
+    github: null,
+    hasCaseStudy: false,
+  },
+
+  {
+    slug: 'blog-app',
+    name: 'Blog App',
+    title: 'Blog App',
+    tagline: 'Next.js blog application',
+    description:
+      'A blog built with Next.js and React.',
+    tools: ['HTML', 'CSS', 'React.js', 'Next.js'],
+    image: null,
+    grad: '#43506b',
+    demo: 'https://blog-phi-blush-60.vercel.app/',
+    github: null,
+    hasCaseStudy: false,
+  },
+];
+
+export const caseStudies = {
+  quickserve: {
+    title: 'QuickServe',
+    tagline: 'A MERN-stack platform connecting customers with local service providers',
+    role: 'Full-stack developer (solo)',
+    stack: ['MongoDB', 'Express.js', 'React.js', 'Node.js'],
+    demo: 'https://frontend-woad-beta-94.vercel.app/',
+    github: null,
+    problem:
+      'Booking a local service provider — a plumber, electrician, tutor, or similar — usually happens through word of mouth or scattered listings with no reliable way to check availability, compare providers, or leave feedback after the job is done.',
+    solution:
+      'QuickServe gives customers a single place to browse service listings, book a provider in real time, and pay through a supported payment method. Providers get a dashboard to manage incoming bookings, separate from the customer-facing side, so each role only sees what it needs.',
+    features: [
+      'Authentication with role-based access for customers and providers',
+      'Service listings with real-time booking',
+      'Separate dashboards for customers and service providers',
+      'Payment method support added on top of the original booking flow',
+      'A ratings & reviews system so customers can rate completed jobs',
+    ],
+    challenges:
+      'The trickiest part was extending an already-working booking flow with payments and reviews without breaking existing behavior — that meant carefully mapping out how a booking\'s state (pending → confirmed → completed → reviewed) should flow through both the API and the UI, and keeping the customer and provider dashboards in sync with the same underlying data.',
+    testing:
+      'To validate the backend thoroughly, I wrote a white-box testing document covering 70 test cases across 6 different testing techniques as part of an academic deliverable. Writing the cases down caught edge cases that clicking through the app would have missed.',
+    lessons:
+      'Building the ratings/reviews and payment features on top of an existing schema (rather than designing everything upfront) was a good lesson in how much easier extensions are when the data model anticipates future fields, even loosely.',
+  },
+  drivego: {
+    title: 'DriveGo',
+    tagline: 'A cross-platform mobile car rental app built with Flutter',
+    role: 'Mobile developer (solo)',
+    stack: ['Flutter', 'Dart', 'Firebase Authentication', 'Cloudinary'],
+    demo: null,
+    github: 'https://github.com/ChFaheem22/flutter.git',
+    problem:
+      'Traditional car rental services involve a lot of friction — calling around, uncertain availability, and manual identity checks — that a mobile-first, self-serve flow can remove.',
+    solution:
+      'DriveGo is a Flutter app that shows real-time vehicle availability and lets a user go from browsing to a confirmed booking in a few taps, with identity verification handled in-app instead of at a counter.',
+    features: [
+      'Real-time vehicle availability',
+      'End-to-end booking flow, from selection to confirmation',
+      'Secure identity verification during sign-up',
+      'Firebase Authentication for user accounts',
+      'Cloudinary for handling uploaded documents/images',
+    ],
+    challenges:
+      'Coordinating Firebase Auth state with the rest of the app\'s navigation — making sure a user only reaches booking screens once they\'re properly verified — required careful handling of async auth state instead of assuming it resolves instantly.',
+    testing: null,
+    lessons:
+      'Working across a full mobile booking flow, rather than a single screen or feature, gave a much clearer picture of how state (auth, availability, booking status) needs to be threaded consistently through an entire app rather than handled locally per screen.',
+  },
+};
